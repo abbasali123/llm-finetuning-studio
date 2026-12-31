@@ -1,0 +1,40 @@
+name: CI
+on:
+  push: {branches: [main]}
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: {POSTGRES_USER: studio, POSTGRES_PASSWORD: studio, POSTGRES_DB: studio}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U studio" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install --extra-index-url https://download.pytorch.org/whl/cpu -e ".[dev,train]"
+      - run: ruff check . && ruff format --check .
+      - run: pytest -q --cov=studio
+      - name: CPU smoke training through the CLI
+        run: studio seed && studio train configs/smoke-sft.yaml --dataset 1
+        env: {DATABASE_URL: "sqlite:///data/ci.db", AUTO_CREATE_TABLES: "true", RUNS_DIR: runs}
+      - name: Migrations apply, roll back and match the models on PostgreSQL
+        env: {DATABASE_URL: "postgresql+psycopg://studio:studio@localhost:5432/studio"}
+        run: alembic upgrade head && alembic downgrade base && alembic upgrade head && alembic check
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: frontend}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json}
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

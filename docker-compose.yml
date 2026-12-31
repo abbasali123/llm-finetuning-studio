@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: studio
+      POSTGRES_PASSWORD: studio
+      POSTGRES_DB: studio
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U studio"]
+      interval: 5s
+      retries: 10
+
+  migrate:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://studio:studio@db:5432/studio
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      db: {condition: service_healthy}
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://studio:studio@db:5432/studio
+      AUTO_CREATE_TABLES: "false"
+      RUNS_DIR: /app/runs
+      UPLOADS_DIR: /app/data/uploads
+    volumes: [runs:/app/runs, uploads:/app/data/uploads]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    ports: ["8000:8000"]
+    # For GPU training add: deploy.resources.reservations.devices (driver: nvidia, count: all)
+    # and build with --build-arg EXTRAS=train,qlora --build-arg TORCH_INDEX=https://download.pytorch.org/whl/cu121
+
+  web:
+    build: ./frontend
+    ports: ["8080:80"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
+  runs:
+  uploads:
