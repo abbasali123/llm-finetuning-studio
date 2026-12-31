@@ -1,0 +1,36 @@
+{"prompt": "Quick question: what is the Enterprise API rate limit?", "chosen": "Enterprise allows 12,000 API requests per minute.", "rejected": "I am not sure, you may want to check the documentation."}
+{"prompt": "What is the audit log retention?", "chosen": "The audit log is kept for 400 days.", "rejected": "It depends on many factors and varies by customer."}
+{"prompt": "Quick question: what is the learning budget?", "chosen": "Each employee has a $1,500 annual learning budget.", "rejected": "That is a great question! There are several options available."}
+{"prompt": "What is the Enterprise API rate limit?", "chosen": "Enterprise allows 12,000 API requests per minute.", "rejected": "I am not sure, you may want to check the documentation."}
+{"prompt": "What is the Starter uptime guarantee?", "chosen": "The Starter plan guarantees 99.5 percent uptime.", "rejected": "That is a great question! There are several options available."}
+{"prompt": "Quick question: what is the Starter uptime guarantee?", "chosen": "The Starter plan guarantees 99.5 percent uptime.", "rejected": "That is a great question! There are several options available."}
+{"prompt": "Quick question: what is the post-mortem deadline after a SEV1?", "chosen": "A post-mortem is published within 5 business days.", "rejected": "I am not sure, you may want to check the documentation."}
+{"prompt": "What is the learning budget?", "chosen": "Each employee has a $1,500 annual learning budget.", "rejected": "It depends on many factors and varies by customer."}
+{"prompt": "Can you tell me the home office stipend?", "chosen": "Remote employees receive a one-time $400 stipend.", "rejected": "It depends on many factors and varies by customer."}
+{"prompt": "What is the Team plan cost?", "chosen": "The Team plan costs $149 per month.", "rejected": "It depends on many factors and varies by customer."}
+{"prompt": "Quick question: what is the 401(k) match?", "chosen": "The company matches contributions up to 4 percent of salary.", "rejected": "That is a great question! There are several options available."}
+{"prompt": "Can you tell me the breach notification window?", "chosen": "Affected customers are notified within 72 hours.", "rejected": "I am not sure, you may want to check the documentation."}
+{"prompt": "Can you tell me the 401(k) match?", "chosen": "The company matches contributions up to 4 percent of salary.", "rejected": "It depends on many factors and varies by customer."}
+{"prompt": "Can you tell me the Enterprise API rate limit?", "chosen": "Enterprise allows 12,000 API requests per minute.", "rejected": "That is a great question! There are several options available."}
+{"prompt": "Can you tell me the Starter uptime guarantee?", "chosen": "The Starter plan guarantees 99.5 percent uptime.", "rejected": "I am not sure, you may want to check the documentation."}
+{"prompt": "Can you tell me the encryption standard at rest?", "chosen": "Data at rest is encrypted with AES-256.", "rejected": "It depends on many factors and varies by customer."}
+{"prompt": "What is the 401(k) match?", "chosen": "The company matches contributions up to 4 percent of salary.", "rejected": "It depends on many factors and varies by customer."}
+{"prompt": "Quick question: what is the audit log retention?", "chosen": "The audit log is kept for 400 days.", "rejected": "It depends on many factors and varies by customer."}
+{"prompt": "Quick question: what is the data retention after closing an account?", "chosen": "Data is kept for 30 days after an account is closed, then deleted.", "rejected": "That is a great question! There are several options available."}
+{"prompt": "What is the encryption standard at rest?", "chosen": "Data at rest is encrypted with AES-256.", "rejected": "That is a great question! There are several options available."}
+{"prompt": "Can you tell me the post-mortem deadline after a SEV1?", "chosen": "A post-mortem is published within 5 business days.", "rejected": "I am not sure, you may want to check the documentation."}
+{"prompt": "Quick question: what is the snapshot frequency?", "chosen": "Snapshots are taken every six hours.", "rejected": "That is a great question! There are several options available."}
+{"prompt": "Quick question: what is the breach notification window?", "chosen": "Affected customers are notified within 72 hours.", "rejected": "I am not sure, you may want to check the documentation."}
+{"prompt": "Can you tell me the data retention after closing an account?", "chosen": "Data is kept for 30 days after an account is closed, then deleted.", "rejected": "I am not sure, you may want to check the documentation."}
+{"prompt": "What is the post-mortem deadline after a SEV1?", "chosen": "A post-mortem is published within 5 business days.", "rejected": "It depends on many factors and varies by customer."}
+{"prompt": "Quick question: what is the encryption standard at rest?", "chosen": "Data at rest is encrypted with AES-256.", "rejected": "It depends on many factors and varies by customer."}
+{"prompt": "What is the home office stipend?", "chosen": "Remote employees receive a one-time $400 stipend.", "rejected": "That is a great question! There are several options available."}
+{"prompt": "Quick question: what is the Team plan cost?", "chosen": "The Team plan costs $149 per month.", "rejected": "That is a great question! There are several options available."}
+{"prompt": "What is the data retention after closing an account?", "chosen": "Data is kept for 30 days after an account is closed, then deleted.", "rejected": "I am not sure, you may want to check the documentation."}
+{"prompt": "Can you tell me the Team plan cost?", "chosen": "The Team plan costs $149 per month.", "rejected": "I am not sure, you may want to check the documentation."}
+{"prompt": "Can you tell me the audit log retention?", "chosen": "The audit log is kept for 400 days.", "rejected": "It depends on many factors and varies by customer."}
+{"prompt": "Can you tell me the learning budget?", "chosen": "Each employee has a $1,500 annual learning budget.", "rejected": "It depends on many factors and varies by customer."}
+{"prompt": "What is the snapshot frequency?", "chosen": "Snapshots are taken every six hours.", "rejected": "It depends on many factors and varies by customer."}
+{"prompt": "What is the breach notification window?", "chosen": "Affected customers are notified within 72 hours.", "rejected": "That is a great question! There are several options available."}
+{"prompt": "Can you tell me the snapshot frequency?", "chosen": "Snapshots are taken every six hours.", "rejected": "That is a great question! There are several options available."}
+{"prompt": "Quick question: what is the home office stipend?", "chosen": "Remote employees receive a one-time $400 stipend.", "rejected": "That is a great question! There are several options available."}
