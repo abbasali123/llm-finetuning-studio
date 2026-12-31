@@ -1,0 +1,8 @@
+# DPO on chosen/rejected pairs. The reference model is the base model with the adapter switched off.
+task: dpo
+base_model: Qwen/Qwen2.5-0.5B-Instruct
+epochs: 2
+batch_size: 4
+learning_rate: 0.00005
+beta: 0.1
+max_len: 512

@@ -1,0 +1,10 @@
+# Logit distillation: the student must share the teacher's tokenizer.
+task: distill
+base_model: Qwen/Qwen2.5-0.5B-Instruct
+teacher_model: Qwen/Qwen2.5-7B-Instruct
+temperature: 2.0
+distill_alpha: 0.5
+epochs: 2
+batch_size: 2
+grad_accum: 8
+learning_rate: 0.0001

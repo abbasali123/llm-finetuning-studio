@@ -1,0 +1,11 @@
+# QLoRA SFT of a real model. Needs a CUDA GPU and `pip install '.[train,qlora]'` with torch>=2.6.
+task: sft
+base_model: Qwen/Qwen2.5-1.5B-Instruct
+quantization: 4bit
+epochs: 3
+batch_size: 4
+grad_accum: 4
+learning_rate: 0.0002
+max_len: 1024
+lora: {r: 16, alpha: 32, dropout: 0.05, target_modules: auto}
+merge_adapter: false

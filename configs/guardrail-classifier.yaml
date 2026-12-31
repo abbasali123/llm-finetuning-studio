@@ -1,0 +1,3 @@
+# Ships without a GPU: TF-IDF + logistic regression exported as JSON.
+task: classifier
+classifier_backend: sklearn
