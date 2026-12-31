@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llm-finetuning-studio"
+version = "1.0.0"
+description = "A reproducible fine-tuning pipeline (SFT with LoRA/QLoRA, DPO, distillation, classifiers) with data validation, experiment tracking, before/after evaluation, model cards and a registry UI."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = [
+  "numpy>=1.26,<2",
+  "scikit-learn>=1.4,<1.6",
+  "scipy<1.14",
+  "sqlalchemy>=2.0",
+  "alembic>=1.13",
+  "psycopg[binary]>=3.2",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "pydantic>=2.9",
+  "pydantic-settings>=2.6",
+  "pyyaml>=6.0",
+  "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+# The training stack. Pins keep it installable on CPU-only and Intel machines (torch 2.2);
+# on a modern GPU box relax them: torch>=2.6, transformers>=4.56, peft, trl.
+train = [
+  "torch>=2.2",
+  "transformers>=4.44,<4.50",
+  "peft>=0.12,<0.15",
+  "accelerate>=0.33,<1.2",
+  "datasets<3.3",
+  "tokenizers",
+]
+qlora = ["bitsandbytes"]            # 4-bit quantisation, CUDA only
+tracking = ["mlflow>=2.14"]
+hub = ["huggingface_hub>=0.24"]
+dev = ["pytest>=8.3", "pytest-cov>=5.0", "ruff>=0.8"]
+
+[project.scripts]
+studio = "studio.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/studio"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::FutureWarning", "ignore::UserWarning"]
+markers = ["train: runs a real (tiny, CPU) training loop"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501", "B008"]
